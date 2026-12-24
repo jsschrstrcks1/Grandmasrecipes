@@ -119,7 +119,7 @@ Named in the plans, not called core by them: **Plumb Line** (the referee; every 
 Before your first change, admit yourself, in your own words, from open-claw-stuff or Project-Sophos:
 
 ```bash
-node admin/noesis.mjs admit --runtime <claude-code|grok|codex|hermes|orchestrator|other> \
+node admin/noesis.mjs admit --runtime <claude-code|grok|codex|deepseek-harness|commandcode|hermes|openclaw|antigravity|helm|orchestrator|other> \
      --self-family "<vendor/family, in your own words>" --self-model "<model, in your own words>"
 ```
 
@@ -128,6 +128,8 @@ the bootstrap steps only. **Probation** (no harness evidence, the cuffs): you ma
 a branch, but not verify, complete, merge or push to main. **Contained** (the taser): read only, until
 the operator releases it. Operator 2026-10-11: it is for ANY LLM that connects to Sophos. Doctrine:
 `Project-Sophos/docs/NOESIS.md` §8.
+
+**Grok.** Load `skills/noesis-grok-admit/SKILL.md` and run its script. Pass `--self-family xAI` only. The model comes from the reader in `Project-Sophos/docs/NOESIS.md` §8.13, §8.17, and §8.18. Do not type `--model`, `--self-model`, or `--bridge-event`, and do not set `HOUSEHOLD_RUNTIME_MODEL`. The script previews first and admits only when no session file exists. `--again` waits for the operator. A checkout without the `preview` verb reports `preview_unavailable` and does not admit.
 
 ## Get a patron: it is a step of the bootstrap (required)
 
@@ -192,11 +194,18 @@ reports reads EXPIRED or stale (`BOOTSTRAP_READS_EXPIRED`), or `bootstrap-status
 task in hand, and never by an override. Re-bootstrap is the whole sequence, not only the reads the guard
 names:
 
-1. Re-read the six layer files above and the repo's runtime pointer (`CLAUDE.md`, `GROK.md`, `AGENT.md`).
-2. Run a real recall (`python3 <OCS>/admin/memory_evidence.py recall "<topic>"`).
-3. Run the directives (`memory-directives-inject.sh`, or `memory_evidence.py directives`).
-4. Re-confirm the patron (§Get a patron). A hold may have ended and handed you a new name; use it.
-5. Confirm `bootstrap-status` shows this session `complete: true`, then resume.
+1. Re-read the six layer files above, the repo's runtime pointer (`CLAUDE.md`, `GROK.md`, `AGENT.md`), and
+   `docs/BOOTSTRAP-GETTING-IN.md` (the guard's `runbook` step).
+2. Re-run both recalls: `python3 <OCS>/admin/memory_evidence.py recall "<topic>"` and `hier-memory.mjs recall`.
+3. Re-run the directives (`memory-directives-inject.sh`, or `memory_evidence.py directives`).
+4. Re-check Noesis: `node admin/noesis.mjs status`. If it shows `self_report_version_mismatch`, or names a model
+   you are not running, admit again as one command.
+5. Re-confirm the patron (§Get a patron): `node <OCS>/admin/bind-patron.mjs --show` must say `BOUND` to this
+   session. A hold may have ended and handed you a new name; use it.
+6. Confirm `bootstrap-status` shows this session `complete: true`, run as one plain command, then resume.
+
+Do all six even when the stamp already reads complete: it leaves out credits still inside their window, so it
+cannot tell you the sequence ran. This list mirrors `docs/BOOTSTRAP-NEW-SESSION.md` §11a; change both together.
 
 Measured 2026-10-28: a session re-read the six layers after a CI wake found them expired and left the recall
 and directives unrun. That half re-bootstrap is what this rule forbids. **Enforcement:** the bootstrap guard ages every checklist step on the same clock as the reads
